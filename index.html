@@ -80,7 +80,8 @@ const HINT={
 };
 const cv=document.getElementById('c'),$=id=>document.getElementById(id);let ctx=cv.getContext('2d');const main=ctx;let bg=null;
 let sc=1,ox=0,oy=0,dpr=1;
-function resize(){dpr=Math.min(window.devicePixelRatio||1,1.5);cv.width=Math.round(innerWidth*dpr);cv.height=Math.round(innerHeight*dpr);sc=Math.min(innerWidth/W,innerHeight/H);ox=(innerWidth-W*sc)/2;oy=(innerHeight-H*sc)/2;
+function resize(){const iw=Math.max(1,innerWidth||document.documentElement.clientWidth||1),ih=Math.max(1,innerHeight||document.documentElement.clientHeight||1);
+ dpr=Math.min(window.devicePixelRatio||1,1.5);cv.width=Math.max(1,Math.round(iw*dpr));cv.height=Math.max(1,Math.round(ih*dpr));sc=Math.max(.01,Math.min(iw/W,ih/H));ox=(iw-W*sc)/2;oy=(ih-H*sc)/2;
  bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;ctx=bg.getContext('2d');paintBg();ctx=main}
 let rzT=0;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(resize,80)});resize();
 
@@ -315,6 +316,7 @@ function paintBg(){
 }
 function dots(a,col){ctx.fillStyle=col;for(let i=0;i<a.length;i+=2){ctx.fillRect(a[i]-2,a[i+1]-2,4,4)}}
 function draw(){
+ if(cv.width!==Math.max(1,Math.round((innerWidth||1)*dpr))||cv.height!==Math.max(1,Math.round((innerHeight||1)*dpr)))resize();
  ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(bg,0,0);
  const sx=shake?(Math.random()-.5)*shake:0,sy=shake?(Math.random()-.5)*shake:0;
  ctx.setTransform(dpr*sc,0,0,dpr*sc,(ox+sx)*dpr,(oy+sy)*dpr);
